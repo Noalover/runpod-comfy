@@ -87,6 +87,7 @@ UNET_MODELS=(
 LORA_MODELS=(
   #"https://civitai.com/api/download/models/2553688?type=Model&format=SafeTensor"
   "https://civitai.com/api/download/models/3089149?fileId=2968664"
+  "https://huggingface.co/0ppxnhximxr/snapref-v3/resolve/main/snapref_v3.safetensors"
 )
 
 VAE_MODELS=(
