@@ -344,6 +344,59 @@ normalize_comfy_paths() {
   log "ComfyUI found at $COMFY_WORKSPACE"
 }
 
+# RunPod launches ComfyUI after this script exits. Its process needs the
+# actual Pod hostname, so install a small, dependency-free ComfyUI module.
+provisioning_configure_lora_manager_runpod_host() {
+  [[ -n "${RUNPOD_POD_ID:-}" ]] || return 0
+  local nodes_dir="${COMFY_WORKSPACE}/custom_nodes"
+  local target="$nodes_dir/runpod_lora_host.py"
+  local tmp
+  tmp="$(mktemp "$nodes_dir/.runpod_lora_host.XXXXXX")"
+  cat > "$tmp" <<'PY_RUNPOD_LORA'
+"""ComfyUI startup hook for LoRA Manager on RunPod.
+
+Place this file directly in ComfyUI/custom_nodes/. No dependencies.
+Remove the file before a future launch to undo the change.
+"""
+import logging
+import os
+import re
+
+NODE_CLASS_MAPPINGS = {}
+
+
+def configure(environ):
+    """Allow this Pod's exact proxy hostname while preserving manual entries."""
+    pod = environ.get("RUNPOD_POD_ID", "").strip().lower()
+    if not re.fullmatch(r"[a-z0-9]{1,58}", pod):
+        return None
+    host = f"{pod}-8188.proxy.runpod.net"
+    key = "LORA_MANAGER_ALLOWED_HOSTS"
+    hosts = [part.strip() for part in environ.get(key, "").split(",") if part.strip()]
+    if host not in {part.lower().rstrip(".") for part in hosts}:
+        environ[key] = ",".join([*hosts, host])
+    return host
+
+
+if __name__ == "__main__":
+    # A separate terminal cannot change an already-running ComfyUI process.
+    current = configure(os.environ.copy())
+    print(f"Preview only: https://{current}/loras" if current else "No valid RUNPOD_POD_ID")
+else:
+    current = configure(os.environ)
+    if current:
+        logging.info("[RunPod LoRA] Allowed host for this process: %s", current)
+PY_RUNPOD_LORA
+
+  # Preserve any existing user version. Do not follow a symlink or overwrite it.
+  if ln -T -- "$tmp" "$target" 2>/dev/null; then
+    log "Installed RunPod host configuration for LoRA Manager"
+  elif [[ -L "$target" || ! -f "$target" ]] || ! cmp -s "$tmp" "$target"; then
+    log "WARNING: Could not install $target without overwriting an existing file"
+  fi
+  rm -f -- "$tmp"
+}
+
 # ============================================================
 # LORA MANAGER / CIVITAI API KEY
 # ============================================================
@@ -2976,6 +3029,8 @@ provisioning_start() {
   # ----------------------------------------------------------
 
   provisioning_get_nodes
+
+  provisioning_configure_lora_manager_runpod_host
 
   # ----------------------------------------------------------
   # LoRA Manager Civitai auth
