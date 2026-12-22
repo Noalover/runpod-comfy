@@ -88,6 +88,7 @@ LORA_MODELS=(
   #"https://civitai.com/api/download/models/2553688?type=Model&format=SafeTensor"
   "https://civitai.com/api/download/models/3089149?fileId=2968664"
   "https://huggingface.co/0ppxnhximxr/snapref-v3/resolve/main/snapref_v3.safetensors"
+  "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/main/loras/qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors"
 )
 
 VAE_MODELS=(
@@ -121,7 +122,7 @@ CONTROLNET_MODELS=(
 )
 
 DIFFUSION_MODELS=(
-  "https://civitai.com/api/download/models/3201770?fileId=3083049"
+  "https://civitai.com/api/download/models/3496582?fileId=3407823"
   #"https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/diffusion_models/anima-base-v1.0.safetensors"
   #"https://civitai.com/api/download/models/3075206?fileId=2954323"
   #"https://civitai.com/api/download/models/3112659?fileId=2992771"
@@ -132,8 +133,9 @@ DIFFUSION_MODELS=(
   "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors"
   #"https://civitai.com/api/download/models/3270517?fileId=3163985"
   #"https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_int8_convrot.safetensors"
-  "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors"
-  "https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM/resolve/main/Minimax-h3_Singularity_x_10Eros-Max_PRISM_int8.safetensors"
+  #"https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors"
+  "https://civitai.com/api/download/models/3525250?fileId=3444739"
+  "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/main/diffusion_models/ideogram_4.6_int8_convrot.safetensors"
 )
 
 TEXT_ENCODER_MODELS=(
