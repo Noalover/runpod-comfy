@@ -63,6 +63,7 @@ NODES=(
   "https://github.com/PBandDev/comfyui-ping"
   "https://github.com/ArcAnima/SnapRef"
   "https://github.com/ArcAnima/ComfyUI-Anima-Ref-Adapter"
+  "https://github.com/artokun/comfyui-mcp"
 )
 
 CHECKPOINT_MODELS=(
